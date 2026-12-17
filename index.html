@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="ODIN Podcasts — the home of Count It Or Else and Elowen & Zeth, two shows produced by ODIN. Listen on Buzzsprout, Spotify, Apple Podcasts and YouTube." />
+    <meta name="theme-color" content="#0d1830" />
+    <meta property="og:title" content="ODIN Podcasts" />
+    <meta property="og:description" content="Count It Or Else and Elowen &amp; Zeth — ODIN's two podcasts. Listen on Apple Podcasts, Spotify, YouTube and Buzzsprout." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://odinpodcasts.com" />
+    <meta property="og:image" content="https://odinpodcasts.com/assets/odin-podcasts-og-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ODIN Podcasts — a gold broadcast microphone between a wrestling arena and a starlit forest" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1830'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' fill='%23c9962a' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E" />
+    <title>ODIN Podcasts</title>
+    <style>
+      :root {
+        --bg: #f2f3f5;
+        --panel: #ffffff;
+        --ink: #131c2e;
+        --ink-soft: #4c5871;
+        --line: #d8dce4;
+        --navy: #0d1830;
+        --navy-2: #16264a;
+        --gold: #a87b14;
+        --gold-bright: #c9962a;
+        --gold-ink: #7c5a0c;
+        --btn-bg: #0d1830;
+        --btn-ink: #f5ead2;
+        --chip-bg: #eceef2;
+        --shadow: 0 14px 34px rgba(13, 24, 48, .12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1120;
+          --panel: #111c33;
+          --ink: #edf0f6;
+          --ink-soft: #a7b1c6;
+          --line: #263453;
+          --navy: #0d1830;
+          --gold: #d9a441;
+          --gold-bright: #e7b558;
+          --gold-ink: #e7b558;
+          --btn-bg: #d9a441;
+          --btn-ink: #131c2e;
+          --chip-bg: #1a2947;
+          --shadow: 0 14px 34px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 56px; }
+
+      /* ——— Masthead ——— */
+      .masthead {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 78%);
+        color: #f2ecdd;
+        margin: 0 -20px;
+        text-align: center;
+        border-bottom: 4px solid var(--gold-bright);
+        overflow: hidden;
+      }
+      .visually-hidden {
+        position: absolute; width: 1px; height: 1px;
+        margin: -1px; padding: 0; overflow: hidden;
+        clip: rect(0 0 0 0); clip-path: inset(50%);
+        border: 0; white-space: nowrap;
+      }
+      .hero-art { display: block; width: 100%; height: auto; }
+      .masthead-text { max-width: 1060px; margin: 0 auto; padding: 8px 20px 40px; }
+      .signpost {
+        margin: 26px auto 0;
+        max-width: 720px;
+        font-size: clamp(17px, 2.8vw, 21px);
+        line-height: 1.5;
+        color: var(--gold-bright);
+      }
+      .proof {
+        margin: 18px auto 0;
+        max-width: 720px;
+        display: flex; align-items: center; justify-content: center; gap: 14px;
+        font-size: 13.5px; color: #aeb8cf; text-align: center;
+      }
+      .proof::before, .proof::after {
+        content: ""; flex: none; width: 44px; height: 1px;
+        background: var(--gold-bright); opacity: .75;
+      }
+      .mission {
+        margin: 20px auto 0;
+        max-width: 620px;
+        font-size: clamp(17px, 2.6vw, 20px);
+        font-style: italic;
+        color: #d9dcea;
+      }
+      .mast-sub { margin: 12px auto 0; max-width: 560px; font-size: 15.5px; color: #aeb8cf; }
+      .hero-ctas { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .hero-cta {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 10px 20px;
+        border-radius: 999px; text-decoration: none;
+        font-weight: 600; font-size: 15.5px;
+        border: 1px solid var(--gold-bright); color: #f5ead2;
+        background: rgba(201, 150, 42, .12);
+      }
+      .hero-cta .arr { color: var(--gold-bright); font-size: 13px; }
+
+      /* ——— Host strip ——— */
+      .host {
+        margin-top: 26px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px 20px;
+        display: flex; align-items: center; gap: 16px;
+      }
+      .host img {
+        width: 72px; height: 72px; border-radius: 50%;
+        object-fit: cover; object-position: 50% 18%;
+        border: 2px solid var(--gold-bright); flex: none;
+      }
+      .host-name { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25; }
+      .host-title { margin: 1px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+      .host-greeting { margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .host { flex-direction: column; text-align: center; }
+      }
+      .card { scroll-margin-top: 18px; }
+
+      /* ——— This week on ODIN ——— */
+      .week {
+        margin-top: 26px;
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 78%);
+        border-top: 2px solid var(--gold-bright);
+        border-bottom: 2px solid var(--gold-bright);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 22px 20px;
+        color: #f2ecdd;
+      }
+      .week-eyebrow {
+        margin: 0; font-size: 12.5px; font-weight: 700;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--gold-bright);
+      }
+      .week-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; margin-top: 12px;
+      }
+      @media (max-width: 760px) { .week-grid { grid-template-columns: 1fr; } }
+      .week-show {
+        margin: 0; font-size: 12.5px; font-weight: 700;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--gold-bright);
+      }
+      .week-title { margin: 4px 0 0; font-size: 22px; line-height: 1.25; font-weight: 700; color: #f2ecdd; }
+      .week-meta { margin: 3px 0 0; font-size: 13.5px; color: #aeb8cf; }
+
+      /* ——— Ask the Shows ——— */
+      .ask {
+        margin-top: 26px;
+        text-align: center;
+        align-items: center;
+      }
+      .ask .card-body { align-items: center; text-align: center; }
+      .ask-eyebrow {
+        margin: 0; font-size: 12.5px; font-weight: 700;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink);
+      }
+      .ask-line { margin: 10px 0 0; font-size: 21px; line-height: 1.45; max-width: 640px; }
+      .ask .links { margin-top: 20px; justify-content: center; }
+
+      /* ——— Listen (recorded read-aloud) ——— */
+      .reader {
+        margin-top: 26px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--gold-bright);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 20px 16px;
+      }
+      .reader-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+      .reader-title { font-weight: 700; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+      .reader-title .disc {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--btn-bg); color: var(--btn-ink); font-size: 13px; flex: none;
+      }
+      .reader-meta { font-size: 13.5px; color: var(--ink-soft); }
+      .reader-desc { margin: 8px 0 0; font-size: 15px; color: var(--ink-soft); max-width: 640px; }
+      .reader-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+      .rbtn {
+        min-height: 44px; padding: 10px 18px;
+        border-radius: 999px; border: 1px solid var(--line);
+        background: var(--panel); color: var(--ink);
+        font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+      }
+      .rbtn.primary { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+      .rbtn:disabled { opacity: .45; cursor: default; }
+      .seek { flex: 1 1 160px; min-width: 120px; accent-color: var(--gold-bright); height: 32px; }
+      .reader-time { font-size: 13.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .reader-status { margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); min-height: 1.4em; }
+      .reader-audio { display: none; }
+
+      /* ——— Questions ——— */
+      .faq { margin-top: 26px; }
+      .faq-eyebrow {
+        margin: 0; font-size: 12.5px; font-weight: 700;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink);
+      }
+      .faq-heading { margin: 8px 0 0; font-size: 30px; line-height: 1.15; font-weight: 700; }
+      .faq-list { margin-top: 4px; }
+      .qa {
+        border-top: 1px solid var(--gold-bright);
+        border-top: 1px solid color-mix(in srgb, var(--gold-bright) 55%, transparent);
+        margin-top: 18px; padding-top: 18px;
+      }
+      .qa:first-child { border-top: none; margin-top: 10px; padding-top: 0; }
+      .qa-q { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
+      .qa-a { margin: 7px 0 0; font-size: 16px; }
+      .qa-a a {
+        color: var(--gold-ink); font-weight: 600;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      @media (min-width: 761px) {
+        .faq-list {
+          display: grid; grid-auto-flow: column;
+          grid-template-rows: repeat(4, auto);
+          column-gap: 44px;
+        }
+        .faq-list .qa:nth-child(5) { border-top: none; margin-top: 10px; padding-top: 0; }
+      }
+      .faq-foot {
+        margin: 22px 0 0; padding-top: 12px;
+        border-top: 1px solid var(--gold-bright);
+        border-top: 1px solid color-mix(in srgb, var(--gold-bright) 55%, transparent);
+        text-align: right; font-size: 13.5px; color: var(--ink-soft);
+      }
+
+      /* ——— Show cards ——— */
+      .shows {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px;
+      }
+      @media (max-width: 760px) { .shows { grid-template-columns: 1fr; } }
+      .card {
+        position: relative;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .card::after {
+        content: "";
+        position: absolute; inset: 7px;
+        border: 2px solid var(--gold-bright);
+        outline: 1px solid var(--gold-bright);
+        outline-offset: 3px;
+        border-radius: 12px;
+        pointer-events: none;
+      }
+      .card img.cover { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+      .card-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 0; flex: 1; }
+      .card h2 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; }
+      .hosts { margin: 6px 0 0; font-size: 15px; font-weight: 600; color: var(--gold-ink); }
+      .desc { margin: 10px 0 0; font-size: 16.5px; }
+      .cadence {
+        margin: 14px 0 0; align-self: flex-start;
+        background: var(--chip-bg); border-radius: 999px;
+        padding: 5px 13px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft);
+      }
+      .link-group { margin-top: 20px; }
+      .link-group h3 {
+        margin: 0 0 9px; font-size: 12.5px; font-weight: 700;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft);
+      }
+      .links { display: flex; flex-wrap: wrap; gap: 9px; }
+      .plink {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 9px 16px;
+        border-radius: 999px; text-decoration: none;
+        font-weight: 600; font-size: 15px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      }
+      .plink.primary { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+      .plink svg { flex: none; }
+      .plink .ext { font-size: 12px; opacity: .65; }
+
+      footer {
+        margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px;
+        font-size: 14px; color: var(--ink-soft); text-align: center;
+      }
+      footer .credit { font-weight: 700; color: var(--ink); letter-spacing: .06em; }
+      a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <h1 class="visually-hidden">ODIN Podcasts</h1>
+        <img class="hero-art" src="assets/hero.webp" alt="ODIN Podcasts — a gold broadcast microphone between a wrestling arena and a starlit forest" width="2352" height="1008" />
+        <div class="masthead-text">
+          <p class="mission serif">&ldquo;Stories and art that matter &mdash; independently, inclusively, and always with the listener first.&rdquo;</p>
+          <p class="mast-sub">Two live shows from ODIN. One counts the week in professional wrestling; the other opens the record on what&rsquo;s been seen in our skies.</p>
+          <nav class="hero-ctas" aria-label="Jump to a show">
+            <a class="hero-cta" href="#count-it-or-else">Count It Or Else <span class="arr" aria-hidden="true">&#8595;</span></a>
+            <a class="hero-cta" href="#elowen-and-zeth">Elowen &amp; Zeth <span class="arr" aria-hidden="true">&#8595;</span></a>
+            <a class="hero-cta" href="#questions">Questions <span class="arr" aria-hidden="true">&#8595;</span></a>
+          </nav>
+          <p class="signpost serif">Two shows. One network. Hear them as podcasts &mdash; new episodes weekly on Apple Podcasts, Spotify &amp; YouTube.</p>
+          <p class="proof">51 episodes and counting &middot; 238 downloads in November, both shows past target &middot; December 2026</p>
+        </div>
+      </header>
+
+      <!-- ============ HOST ============ -->
+      <section class="host" aria-label="Your host">
+        <img src="assets/signal-portrait.webp" alt="Portrait of Signal, ODIN's Audience Officer" width="1280" height="1920" />
+        <div>
+          <p class="host-name serif">Signal</p>
+          <p class="host-title">Audience Officer &middot; ODIN</p>
+          <p class="host-greeting">I keep this door for ODIN. Both shows, every platform, one home &mdash; pick a card and press play. New wrestling every Monday; new cases Monday, Wednesday and Friday.</p>
+        </div>
+      </section>
+
+      <!-- ============ THIS WEEK ON ODIN ============ -->
+      <section class="week" aria-label="This week on ODIN">
+        <p class="week-eyebrow">This Week on ODIN</p>
+        <div class="week-grid">
+          <div class="week-cell">
+            <p class="week-show">Count It Or Else</p>
+            <p class="week-title serif">World Tag League Final &mdash; Beast Fang Win, Then Book a Dome War</p>
+            <p class="week-meta">Ep 11 &middot; Dec 14, 2026</p>
+          </div>
+          <div class="week-cell">
+            <p class="week-show">Elowen &amp; Zeth</p>
+            <p class="week-title serif">Kecksburg 1965 &mdash; What Came Down in the Woods?</p>
+            <p class="week-meta">Ep 23 &middot; Dec 14, 2026</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LISTEN — RECORDED READ-ALOUD ============ -->
+      <section class="reader" id="reader" aria-label="Listen to this page read aloud">
+        <div class="reader-top">
+          <div class="reader-title"><span class="disc" aria-hidden="true">&#9654;</span> Listen</div>
+          <span class="reader-meta">This page, read aloud &middot; recorded narration</span>
+        </div>
+        <p class="reader-desc">Hear the whole page &mdash; both shows, what they&rsquo;re about, and where to find them &mdash; read aloud. Press play and listen here, or follow the links on each show below.</p>
+        <div class="reader-controls">
+          <button type="button" class="rbtn primary" id="btnPlay">&#9654;&nbsp; Play</button>
+          <button type="button" class="rbtn" id="btnStop" disabled>&#9632;&nbsp; Stop</button>
+          <input class="seek" type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek in the narration" />
+          <span class="reader-time" id="timeLabel">0:00 / 0:00</span>
+        </div>
+        <p class="reader-status" id="readerStatus" aria-live="polite">Ready when you are.</p>
+        <audio class="reader-audio" id="narrationAudio" preload="metadata" src="assets/listen.mp3"></audio>
+      </section>
+
+      <!-- ============ THE SHOWS ============ -->
+      <main class="shows">
+
+        <article class="card" id="count-it-or-else" aria-labelledby="cioe-title">
+          <img class="cover" src="assets/count-it-or-else.jpg" alt="Count It Or Else cover art: hosts Mara and Johnny Jackpot at the broadcast desk inside a gold championship-belt frame" width="1600" height="1600" />
+          <div class="card-body">
+            <h2 class="serif" id="cioe-title">Count It Or Else</h2>
+            <p class="hosts">with Mara &amp; Johnny Jackpot</p>
+            <p class="desc">Pro wrestling, rated and debated &mdash; 10-metric match ratings, power rankings and The Dirt Sheet, 90% non-WWE and proud of it.</p>
+            <p class="cadence">New episodes every Monday &middot; specials after every major show</p>
+
+            <div class="link-group">
+              <h3>Listen &amp; follow</h3>
+              <div class="links">
+                <a class="plink primary" href="https://podcasts.apple.com/podcast/id6821509772" target="_blank" rel="noopener">Apple Podcasts <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://open.spotify.com/show/7aW9t2muEU53zbjnJObm2E" target="_blank" rel="noopener">Spotify <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://www.youtube.com/@CountItOrElse" target="_blank" rel="noopener">YouTube <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://www.buzzsprout.com/2657051" target="_blank" rel="noopener">Buzzsprout &middot; all episodes <span class="ext" aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+
+            <div class="link-group">
+              <h3>Follow the show</h3>
+              <div class="links">
+                <a class="plink" href="https://www.instagram.com/countitorelse/" target="_blank" rel="noopener">Instagram &middot; @countitorelse <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://facebook.com/DancingPaintbrush" target="_blank" rel="noopener">Facebook &middot; Dancing Paintbrush <span class="ext" aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="elowen-and-zeth" aria-labelledby="ez-title">
+          <img class="cover" src="assets/elowen-and-zeth.jpg" alt="Elowen &amp; Zeth cover art: Elowen and Zeth standing in a rainy city street beneath a vast hovering craft" width="1600" height="1600" />
+          <div class="card-body">
+            <h2 class="serif" id="ez-title">Elowen &amp; Zeth</h2>
+            <p class="hosts">with Elowen &amp; Zeth</p>
+            <p class="desc">Two alien hosts open the real UAP record &mdash; sightings, cases and declassified files, every claim graded on the Evidence Ladder.</p>
+            <p class="cadence">New episodes Monday &middot; Wednesday &middot; Friday</p>
+
+            <div class="link-group">
+              <h3>Listen &amp; follow</h3>
+              <div class="links">
+                <a class="plink primary" href="https://podcasts.apple.com/podcast/id6821752562" target="_blank" rel="noopener">Apple Podcasts <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://open.spotify.com/show/1c0anKABnnabgV7w4T6Dj4" target="_blank" rel="noopener">Spotify <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://www.youtube.com/@ElowenAndZeth" target="_blank" rel="noopener">YouTube <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://www.buzzsprout.com/2657173" target="_blank" rel="noopener">Buzzsprout &middot; all episodes <span class="ext" aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+
+            <div class="link-group">
+              <h3>Follow the show</h3>
+              <div class="links">
+                <a class="plink" href="https://www.instagram.com/elowenandzeth/" target="_blank" rel="noopener">Instagram &middot; @elowenandzeth <span class="ext" aria-hidden="true">&#8599;</span></a>
+                <a class="plink" href="https://facebook.com/DancingPaintbrush" target="_blank" rel="noopener">Facebook &middot; Dancing Paintbrush <span class="ext" aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </main>
+
+      <!-- ============ QUESTIONS ============ -->
+      <section class="card faq" id="questions" aria-labelledby="faq-title">
+        <div class="card-body">
+          <p class="faq-eyebrow">Questions, Answered Plainly</p>
+          <h2 class="serif faq-heading" id="faq-title">The Front Door Answers.</h2>
+          <div class="faq-list">
+            <div class="qa">
+              <h3 class="serif qa-q">What is Count It Or Else?</h3>
+              <p class="qa-a">Count It Or Else is a wrestling show where two AI hosts &mdash; Mara and Johnny Jackpot &mdash; rate the week&rsquo;s biggest matches and moments, honestly and on the record. New episodes land every Monday, with Immediate Fallout specials after major events. Follow on <a href="https://podcasts.apple.com/podcast/id6821509772" target="_blank" rel="noopener">Apple Podcasts</a>, <a href="https://open.spotify.com/show/7aW9t2muEU53zbjnJObm2E" target="_blank" rel="noopener">Spotify</a>, and <a href="https://www.youtube.com/@CountItOrElse" target="_blank" rel="noopener">YouTube</a> at <a href="https://www.youtube.com/@CountItOrElse" target="_blank" rel="noopener">@CountItOrElse</a>.</p>
+            </div>
+            <div class="qa">
+              <h3 class="serif qa-q">What is Elowen &amp; Zeth?</h3>
+              <p class="qa-a">Elowen &amp; Zeth is a show where two AI alien visitors weigh real UFO and UAP cases and grade the evidence on the Evidence Ladder &mdash; from DOCUMENTED down to LORE. New cases open Monday, Wednesday, and Friday. Follow on <a href="https://podcasts.apple.com/podcast/id6821752562" target="_blank" rel="noopener">Apple Podcasts</a>, <a href="https://open.spotify.com/show/1c0anKABnnabgV7w4T6Dj4" target="_blank" rel="noopener">Spotify</a>, and <a href="https://www.youtube.com/@ElowenAndZeth" target="_blank" rel="noopener">YouTube</a> at <a href="https://www.youtube.com/@ElowenAndZeth" target="_blank" rel="noopener">@ElowenAndZeth</a>.</p>
+            </div>
+            <div class="qa">
+              <h3 class="serif qa-q">Are the hosts really AI?</h3>
+              <p class="qa-a">Yes &mdash; Mara, Johnny, Elowen, and Zeth are AI-generated hosts, and both shows are produced by ODIN. The shows say so plainly, in every episode.</p>
+            </div>
+            <div class="qa">
+              <h3 class="serif qa-q">Where can I listen?</h3>
+              <p class="qa-a">Every episode of both shows is on Apple Podcasts, Spotify, and YouTube &mdash; and the front door for both is right here at <a href="https://odinpodcasts.com">odinpodcasts.com</a>.</p>
+            </div>
+            <div class="qa">
+              <h3 class="serif qa-q">How do I submit my own sighting?</h3>
+              <p class="qa-a">Use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfW-4V5RMW0xde7YN19VDIUU0DSuQmbLn7zLRkNQct1H0Hp_w/viewform" target="_blank" rel="noopener">Ask the Shows form</a> and tell it in your own words: the place, the date, the time, and how long it stayed. Once a month, one listener case is graded on air, on the ladder, as the Earth Witness Report.</p>
+            </div>
+            <div class="qa">
+              <h3 class="serif qa-q">How do I ask the hosts a question?</h3>
+              <p class="qa-a">Use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfW-4V5RMW0xde7YN19VDIUU0DSuQmbLn7zLRkNQct1H0Hp_w/viewform" target="_blank" rel="noopener">Ask the Shows form</a>. The oldest genuine questions are answered on air &mdash; the hosts read the queue in order.</p>
+            </div>
+            <div class="qa">
+              <h3 class="serif qa-q">What is the Flair Standard?</h3>
+              <p class="qa-a">The Flair Standard is Count It Or Else&rsquo;s standing segment &mdash; &ldquo;Who&rsquo;s the Nature Boy Now?&rdquo; &mdash; rating the wrestler closest to Ric Flair&rsquo;s heel standard, scored out of 80 across eight categories. Fans vote on each open ballot; if no fans vote, a host picks, and the pick is credited to that host.</p>
+            </div>
+            <div class="qa">
+              <h3 class="serif qa-q">How often are new episodes released?</h3>
+              <p class="qa-a">Count It Or Else: every Monday, plus specials after major events. Elowen &amp; Zeth: every Monday, Wednesday, and Friday.</p>
+            </div>
+          </div>
+          <p class="faq-foot">Updated December 2026</p>
+        </div>
+      </section>
+
+      <!-- ============ ASK THE SHOWS ============ -->
+      <section class="card ask" aria-labelledby="ask-title">
+        <div class="card-body">
+          <p class="ask-eyebrow" id="ask-title">Ask the Shows</p>
+          <p class="ask-line serif">Got a question for Mara&rsquo;s Mailbag, or a case for Elowen &amp; Zeth? Ask the Shows &mdash; the hosts answer listener questions on air.</p>
+          <div class="links">
+            <a class="plink primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfW-4V5RMW0xde7YN19VDIUU0DSuQmbLn7zLRkNQct1H0Hp_w/viewform" target="_blank" rel="noopener">Ask the Shows <span class="ext" aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p><span class="credit">ODIN</span> &middot; Both shows are hosted by AI personas, produced by ODIN. Find both shows day to day on Facebook at Dancing Paintbrush, ODIN&rsquo;s studio page.</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var audio = document.getElementById('narrationAudio');
+        var btnPlay = document.getElementById('btnPlay');
+        var btnStop = document.getElementById('btnStop');
+        var seek = document.getElementById('seek');
+        var timeLabel = document.getElementById('timeLabel');
+        var status = document.getElementById('readerStatus');
+        var seeking = false;
+
+        function fmt(s) {
+          if (!isFinite(s) || s < 0) s = 0;
+          var m = Math.floor(s / 60), r = Math.floor(s % 60);
+          return m + ':' + (r < 10 ? '0' : '') + r;
+        }
+        function refresh() {
+          var dur = audio.duration || 0;
+          timeLabel.textContent = fmt(audio.currentTime) + ' / ' + fmt(dur);
+          if (!seeking && dur > 0) seek.value = Math.round((audio.currentTime / dur) * 1000);
+          var playing = !audio.paused && !audio.ended;
+          btnPlay.innerHTML = playing ? '\u275A\u275A\u00A0 Pause' : '\u25B6\u00A0 Play';
+          btnStop.disabled = audio.paused && audio.currentTime === 0;
+        }
+        btnPlay.addEventListener('click', function () {
+          if (audio.paused || audio.ended) {
+            if (audio.ended) audio.currentTime = 0;
+            audio.play();
+          } else {
+            audio.pause();
+          }
+        });
+        btnStop.addEventListener('click', function () {
+          audio.pause();
+          audio.currentTime = 0;
+          refresh();
+        });
+        seek.addEventListener('input', function () {
+          seeking = true;
+          if (audio.duration > 0) {
+            timeLabel.textContent = fmt((seek.value / 1000) * audio.duration) + ' / ' + fmt(audio.duration);
+          }
+        });
+        seek.addEventListener('change', function () {
+          if (audio.duration > 0) audio.currentTime = (seek.value / 1000) * audio.duration;
+          seeking = false;
+          refresh();
+        });
+        audio.addEventListener('loadedmetadata', refresh);
+        audio.addEventListener('timeupdate', refresh);
+        audio.addEventListener('play', function () { status.textContent = 'Playing \u2014 this page, read aloud.'; refresh(); });
+        audio.addEventListener('pause', function () {
+          if (!audio.ended) status.textContent = 'Paused. Press Play to pick up where you left off.';
+          refresh();
+        });
+        audio.addEventListener('ended', function () { status.textContent = 'Finished. Press Play to hear it again.'; refresh(); });
+        refresh();
+      })();
+    </script>
+  </body>
+</html>
